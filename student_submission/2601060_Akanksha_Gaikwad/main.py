@@ -3,15 +3,14 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-
 @app.post("/")
 def home():
-    return {"message": "Welcome to FastAPI"}
+    return {"Welcome to FastAPI"}
 
 
 @app.post("/health")
 def health():
-    return {"status": "Application is running"}
+    return {"Application is running"}
 
 
 @app.post("/add")
@@ -22,3 +21,15 @@ def add(a: int, b: int):
 @app.post("/mul")
 def mul(a: int, b: int):
     return {"multiplication": a * b}
+
+
+@app.post("/sub")
+def mul(a: int, b: int):
+    return {"multiplication": a - b}
+
+
+@app.post("/div")
+def mul(a: int, b: int):
+    return {"Division": a // b}
+
+
