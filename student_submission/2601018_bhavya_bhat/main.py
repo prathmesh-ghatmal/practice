@@ -1,7 +1,13 @@
 
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
+
+class cal(BaseModel):
+    a:float
+    b:float
+
 
 @app.get("/")
 def home():
@@ -9,22 +15,23 @@ def home():
 
 
 @app.post("/add")
-def addition(a: float, b: float):
-    return {"result": a + b}
+def addition(data:cal):
+    return {"result": data.a+data.b}
 
 
 @app.post("/sub")
-def subtraction(a: float, b: float):
-    return {"result": a - b}
+def subtraction(data:cal):
+    return {"result": data.a-data.b}
 
 
 @app.post("/mul")
-def multiplication(a: float, b: float):
-    return {"result": a * b}
+def multiplication(data:cal):
+    return {"result": data.a*data.b}
 
 
 @app.post("/div")
-def division(a: float, b: float):
-    if b == 0:
+def division(data:cal):
+    if data.b ==0:
         return {"error": "Cannot divide by zero"}
-    return {"result": a / b}
+    return {"result": data.a/data.b}
+        
