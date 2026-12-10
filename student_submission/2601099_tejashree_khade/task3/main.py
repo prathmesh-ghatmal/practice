@@ -21,7 +21,7 @@ def studentInfo(data:StudentInfo):
         "City":data.city
     }
 
-#Mysql Connection
+#Mysql Connection insert data into table using Fastapi 
 @app.post("/studentdata")
 def studentdata(data:StudentInfo):
 
