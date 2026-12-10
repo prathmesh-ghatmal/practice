@@ -1,5 +1,11 @@
 
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+class Calculate(BaseModel):
+    def cal_input():
+        a:int
+        b:int
 
 app = FastAPI()
 
