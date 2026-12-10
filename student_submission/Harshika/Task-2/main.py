@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, EmailStr
+from db import get_connection
 class StudentCreate(BaseModel):
     name: str
     email:EmailStr
@@ -8,8 +9,19 @@ app=FastAPI()
 
 @app.post("/student")
 def student(data:StudentCreate):
+    
+    connection = get_connection()
+    cursor = connection.cursor()
+    query = """insert into student(name, email,course) value(%s, %s, %s)"""
+
+    values =(data.name, data.email, data.course)
+    cursor.execute(query, values)
+    connection.commit()
+    student_id=cursor.lastrowid
+    cursor.close()
     return{
-        "result": data.name+" " +data.email+" "+ data.course
+        "result": "hello",
+        "id":student_id
     }
 # @app.get("/name")
 # def email(data:StudentCreate):
