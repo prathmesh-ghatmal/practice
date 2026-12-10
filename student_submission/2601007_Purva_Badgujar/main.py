@@ -14,7 +14,7 @@ def add(a:int,b:int):
 @app.post("/sub")
 def sub(a:int,b:int):
     return{
-        "addition":a-b
+        "subtraction":a-b
     
     }
     
@@ -22,12 +22,12 @@ def sub(a:int,b:int):
 @app.post("/mul")
 def mul(a:int,b:int):
     return{
-        "addition":a*b
+        "multiplication":a*b
     
     }
 @app.post("/div")
 def div(a:int,b:int):
     return{
-        "addition":a/b
+        "division":a/b
     
     }
