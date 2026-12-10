@@ -1,6 +1,21 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
+# from fastapi.middleware.cors import CORSMiddleware
+
 
 app=FastAPI()
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=["*"],
+#     allow_credentials=True,
+#     allow_methods=["*"],
+#     allow_headers=["*"]
+# )
+
+class calcinput(BaseModel):
+    a:int
+    b:int
+
 
 @app.get("/")
 def home():
@@ -15,26 +30,26 @@ def health():
     }
 
 @app.post("/add")
-def add(a:int,b:int):
+def add(data:calcinput):
     return{
-        "message":a+b
+        "message":data.a+data.b
     }
 
 @app.post("/subtract")
-def subtract(a:int,b:int):
+def subtract(data:calcinput):
     return{
-        "message":a-b
+        "message":data.a-data.b
     }
 
 @app.post("/divide")
-def divide(a:int,b:int):
+def divide(data:calcinput):
     return{
-        "message":a/b
+        "message":data.a / data.b
     }
 
 @app.post("/multiply")
-def multiply(a:int,b:int):
+def multiply(data:calcinput):
     return{
-        "message":a*b
+        "message":data.a*data.b
     }
 
