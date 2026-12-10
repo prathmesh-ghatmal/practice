@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+</head>
+<body>
+
+    <h2>Simple Calculator</h2>
+
+    <input type="number" id="a" placeholder="First number">
+    <input type="number" id="b" placeholder="Second number">
+
+    <br><br>
+
+    <button onclick="calculate('add')">Add</button>
+    <button onclick="calculate('sub')">Subtract</button>
+    <button onclick="calculate('mul')">Multiply</button>
+    <button onclick="calculate('div')">Divide</button>
+
+    <h3 id="result">Result:</h3>
+
+    <script>
+        async function calculate(operation) {
+
+            let a = document.getElementById("a").value;
+            let b = document.getElementById("b").value;
+
+            if (a === "" || b === "") {
+                alert("Enter both numbers");
+                return;
+            }
+
+            let url = `http://127.0.0.1:8000/${operation}?a=${a}&b=${b}`;
+
+            let response = await fetch(url);
+            let data = await response.json();
+
+            document.getElementById("result").innerText =
+                data.error || "Result: " + data.result;
+        }
+    </script>
+
+</body>
+</html>
