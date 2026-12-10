@@ -1,6 +1,10 @@
 from fastapi import FastAPI
-
+from pydantic import BaseModel
 app=FastAPI()
+
+class calcinput(BaseModel):
+    a:int
+    b:int
 
 @app.get("/")
 def greet():
@@ -9,24 +13,24 @@ def greet():
     }
 
 @app.post("/add")
-def add(a:int,b:int):
+def add(data:calcinput):
     return {
-        "result":a+b
+        "result":data.a+data.b
     }
 @app.post("/sub")
-def sub(a:int,b:int):
+def sub(data:calcinput):
     return {
-        "result":a-b
+        "result":data.a-data.b
     }
 
 @app.post("/mul")
-def mul(a:int,b:int):
+def mul(data:calcinput):
     return {
-        "result":a*b
+        "result":data.a*data.b
     }
 
 @app.post("/div")
-def div(a:int,b:int):
+def div(data:calcinput):
     return {
-        "result":a/b
+        "result":data.a/data.b
     }
