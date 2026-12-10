@@ -19,3 +19,13 @@ def sub(a:int,b:int):
     return {
         "message": a-b
     }
+@app.post("/mul")
+def mul(a:int,b:int):
+    return {
+        "message": a*b
+    }
+@app.post("/div")
+def div(a:int,b:int):
+    return {
+        "message": a/b
+    }
