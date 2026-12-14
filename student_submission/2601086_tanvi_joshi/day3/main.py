@@ -17,7 +17,7 @@ def health():
     }
 
 class StudentCreate(BaseModel):
-    sName: str
+    s_id: str
     email: EmailStr
     course: str
 
