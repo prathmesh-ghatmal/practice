@@ -9,10 +9,7 @@ class Input(BaseModel):
 
 @app.post("/insert")
 def insert(data: Input):
-    return {
-        "name": data.name,
-        "email": data.email,
-        "address": data.address
+    return{
+        "fields are":data.name+" "+data.address
     }
-
 
