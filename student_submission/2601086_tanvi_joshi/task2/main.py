@@ -15,15 +15,15 @@ def student(data: StudentCreate):
         host="localhost",
         user="root",
         password="sql@7314",
-        database="student"
+        database="college_db"
     )
     cursor = connection.cursor()
 
     query = """
-    INSERT INTO student (sName, email, course)
+    INSERT INTO student (s_id,sName, roll_no)
     VALUES (%s, %s, %s)
     """
-    values = (data.sName, data.email, data.course)
+    values = (data.s_id, data.sName, data.roll_no)
     cursor.execute(query, values)
 
     connection.commit()
@@ -31,5 +31,6 @@ def student(data: StudentCreate):
 
     return {
         "message": "Student inserted successfully",
-        "fields":data.sName+" "+data.email+" "+data.course
+        "fields":data.s_id+" "+data.sName+" "+data.roll_no
     }
+
