@@ -46,3 +46,5 @@ def studentdata(data:StudentInfo):
     connection.commit()
 
     return {"message": "Student Inserted Successfully"}
+
+    
