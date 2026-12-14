@@ -33,3 +33,4 @@ def student(data: StudentCreate):
         "message": "Student inserted successfully",
         "fields":data.sName+" "+data.email+" "+data.course
     }
+
