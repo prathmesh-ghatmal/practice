@@ -40,5 +40,4 @@ def div(data:Calinput):
     else:
         return{
             "result":data.num1/data.num2
-
         }
