@@ -34,6 +34,25 @@ def insert(data:Student):
         "message":"inserted data"
     }
 
+@app.get("/read")
+def read():
+
+    connection=mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="root123",
+        database="mydb"
+    )
+
+    cursor=connection.cursor()
+    cursor.execute("select * from student")
+
+    res=cursor.fetchall()
+    cursor.close()
+    connection.close()
+    return{
+        "data":res
+    }
 
 @app.get("/")
 def home():
