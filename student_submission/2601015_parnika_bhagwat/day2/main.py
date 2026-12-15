@@ -54,6 +54,28 @@ def read():
         "data":res
     }
 
+@app.put("/update")
+def put(id:int,name:str):
+
+    connection=mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="root123",
+        database="mydb"
+    )
+
+    cursor=connection.cursor()
+
+    q="update Student set name=%s where id=%s "
+    cursor.execute(q,(name,id))
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    return{
+        "message":"updated successfully"
+    }
+
 @app.get("/")
 def home():
     return{
