@@ -76,6 +76,26 @@ def put(id:int,name:str):
         "message":"updated successfully"
     }
 
+@app.delete("/delete")
+def delete(id:int):
+
+    con=mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="root123",
+        database="mydb"
+    )
+
+    cursor=con.cursor()
+    q="delete from Student where id=%s"
+    cursor.execute(q,(id,))
+    con.commit()
+    cursor.close()
+    con.close()
+    return{
+        "message":"deleted record"
+    }
+
 @app.get("/")
 def home():
     return{
