@@ -22,7 +22,7 @@ def studentInfo(data:StudentInfo):
     }
 
 #Mysql Connection insert data into table using Fastapi 
-@app.post("/studentdata")
+@app.post("/student")
 def studentdata(data:StudentInfo):
 
     connection = mysql.connector.connect(
@@ -46,3 +46,5 @@ def studentdata(data:StudentInfo):
     connection.commit()
 
     return {"message": "Student Inserted Successfully"}
+
+    
