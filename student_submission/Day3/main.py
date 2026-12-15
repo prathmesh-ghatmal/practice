@@ -8,7 +8,7 @@ app = FastAPI()
 connection = mysql.connector.connect(
     host = "Localhost",
     user = "sahil",
-    password = "7876",
+    password = "",
     database = "api_db"
 )
 
