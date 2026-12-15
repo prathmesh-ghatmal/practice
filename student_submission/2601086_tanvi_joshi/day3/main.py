@@ -32,18 +32,18 @@ def get_student():
 
 # update the student
 @app.put("/students/{sName}")
-def update_student(sName: varchar(69), student: StudentCreate):
+def update_student(sName: varchar(10), student: StudentCreate):
 
     cursor = connection.cursor()
 
     query = """
     UPDATE students
-    SET name = %s, email = %s, course = %s
+    SET sName = %s, email = %s, course = %s
     WHERE sName = %s
     """
 
     values = (
-        student.name,
+        student.sName,
         student.email,
         student.course,
         
