@@ -1,72 +1,43 @@
-
 from fastapi import FastAPI
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel,EmailStr
 import mysql.connector
 
-app = FastAPI() #server created
 
-class studentClass(BaseModel):
-    name: str
-    email: EmailStr
-    course: str
+app=FastAPI()
+
+class Student(BaseModel):
+    id:int
+    name:str
+    email:EmailStr
+    course:str
+
+
+@app.post("/insert")
+def insert(data:Student):
+
+    connection=mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="root123",
+        database="mydb"
+    )
+
+    cursor=connection.cursor()
+    q="insert into Student(id,name,email,course) values(%s,%s,%s,%s)"
+    cursor.execute(q,(data.id,data.name,data.email,data.course))
+
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    return{
+        "message":"inserted data"
+    }
+
 
 @app.get("/")
 def home():
-    return {
-        "message": "hello"
+    return{
+        "message":"this is home page"
     }
 
-@app.post("/insert")
-def insert(data: studentClass):
-
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root123",
-        database="fastapipract"
-    )
-
-    cursor = connection.cursor()
-
-    query = """
-    INSERT INTO student(name, email, course)
-    VALUES (%s, %s, %s)
-    """
-
-    values = (data.name, data.email, data.course)
-
-    cursor.execute(query, values)
-    connection.commit()
-
-    cursor.close()
-    connection.close()
-
-    return {
-        "output": "updated database"
-    }
-
-
-@app.get("/read")
-def read():
-
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root123",
-        database="fastapipract"
-    )
-
-    cursor = connection.cursor()
-
-    query = "SELECT * FROM student"
-
-    cursor.execute(query)
-
-    result = cursor.fetchall()
-
-    cursor.close()
-    connection.close()
-
-    return {
-        "students": result
-    }
